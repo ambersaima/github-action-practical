@@ -1,0 +1,56 @@
+
+name: Fifth Workflow - Sequential Validation
+
+on:
+  push
+
+jobs:
+
+  check-html:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML File Exists
+        run: |
+          if [ -f index.html ]; then
+            echo "index.html exists"
+          else
+            echo "index.html not found"
+            exit 1
+          fi
+
+  check-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript File Exists
+        run: |
+          if [ -f script.js ]; then
+            echo "script.js exists"
+          else
+            echo "script.js not found"
+            exit 1
+          fi
+
+  validate-code:
+    needs: [check-html, check-script]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML Code
+        run: |
+          python -c "from html.parser import HTMLParser; HTMLParser().feed(open('index.html').read()); print('HTML validation successful')"
+
+      - name: Validate JavaScript Code
+        run: |
+          node --check script.js
+          echo "JavaScript validation successful"
