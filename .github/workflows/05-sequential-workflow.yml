@@ -56,3 +56,4 @@ jobs:
         run: |
           node --check script.js
           echo "JavaScript validation successful"
+          oakk
