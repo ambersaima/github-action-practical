@@ -1,0 +1,46 @@
+
+name: Third Workflow - Push
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  file-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: |
+          if [ -f index.html ]; then
+            echo "HTML file found"
+          else
+            echo "HTML file missing"
+            exit 1
+          fi
+
+      - name: Check JavaScript File
+        run: |
+          if [ -f script.js ]; then
+            echo "JavaScript file found"
+          else
+            echo "JavaScript file missing"
+            exit 1
+          fi
+
+  code-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript Syntax
+        run: node --check script.js
+
+      - name: Display Completion Message
+        run: echo "Code checking completed successfully!"
