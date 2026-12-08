@@ -4,6 +4,7 @@ name: Fifth Workflow - Sequential Validation
 on:
   push:
 
+
 jobs:
 
   check-html:
@@ -56,4 +57,3 @@ jobs:
         run: |
           node --check script.js
           echo "JavaScript validation successful"
-          oakk
