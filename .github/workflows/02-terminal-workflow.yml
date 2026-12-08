@@ -3,8 +3,7 @@ name: Second Workflow - Push
 
 on:
   push:
-    branches:
-      - main
+    
 
 jobs:
   terminal-job:

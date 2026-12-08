@@ -3,9 +3,7 @@ name: Third Workflow - Push
 
 on:
   push:
-    branches:
-      - main
-
+    
 jobs:
   file-check:
     runs-on: ubuntu-latest

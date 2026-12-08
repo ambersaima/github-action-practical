@@ -2,7 +2,8 @@
 name: Fifth Workflow - Sequential Validation
 
 on:
-  push
+  push:
+    
 
 jobs:
 
@@ -13,7 +14,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Check HTML File Exists
+      - name: Check HTML File
         run: |
           if [ -f index.html ]; then
             echo "index.html exists"
@@ -29,7 +30,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Check JavaScript File Exists
+      - name: Check JavaScript File
         run: |
           if [ -f script.js ]; then
             echo "script.js exists"
@@ -48,7 +49,9 @@ jobs:
 
       - name: Validate HTML Code
         run: |
-          python -c "from html.parser import HTMLParser; HTMLParser().feed(open('index.html').read()); print('HTML validation successful')"
+          grep "<html" index.html
+          grep "</html>" index.html
+          echo "HTML validation successful"
 
       - name: Validate JavaScript Code
         run: |
