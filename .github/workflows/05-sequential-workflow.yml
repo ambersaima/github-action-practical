@@ -3,7 +3,6 @@ name: Fifth Workflow - Sequential Validation
 
 on:
   push:
-    
 
 jobs:
 
