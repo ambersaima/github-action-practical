@@ -3,8 +3,12 @@ name: Second Workflow - Push
 
 on:
   push:
-    
+    branches:
+      - main
 
+  pull_request:
+    branches:
+      - main
 jobs:
   terminal-job:
     runs-on: ubuntu-latest

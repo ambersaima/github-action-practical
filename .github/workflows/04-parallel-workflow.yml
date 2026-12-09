@@ -3,7 +3,12 @@ name: Fourth Workflow - Parallel Validation
 
 on:
   push:
-    
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
 
 jobs:
 

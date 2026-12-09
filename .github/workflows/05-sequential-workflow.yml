@@ -3,7 +3,12 @@ name: Fifth Workflow - Sequential Validation
 
 on:
   push:
+    branches:
+      - main
 
+  pull_request:
+    branches:
+      - main
 
 jobs:
 
