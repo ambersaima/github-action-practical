@@ -28,4 +28,4 @@ cards.forEach(function (card) {
 });
 
 // Welcome message
-console.log("GitHub Actions Practical Project Loaded Successfully!");
+console.log("GitHub Actions Practical Project Loaded Successfully!!");
